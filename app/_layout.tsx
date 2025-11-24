@@ -5,18 +5,20 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="login" options={{ title: 'Đăng nhập' }} />
+        <Stack.Screen name="students" options={{ title: 'Danh sách sinh viên' }} />
+        <Stack.Screen name="countdown" options={{ title: 'Đếm ngược' }} />
+        <Stack.Screen name="todo" options={{ title: 'Công việc' }} />
+        <Stack.Screen name="gallery" options={{ title: 'Thư viện ảnh' }} />
+        <Stack.Screen name="weather" options={{ title: 'Thời tiết' }} />
+        <Stack.Screen name="posts" options={{ title: 'Bài viết' }} />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
